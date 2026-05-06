@@ -35,11 +35,22 @@ The status bar shows:
    ```bash
    npm install
    ```
-3. Compile TypeScript:
+3. Build the extension:
    ```bash
    npm run compile
    ```
-4. Run tests:
+   This will:
+   - Type check TypeScript files
+   - Run linting
+   - Bundle the extension using esbuild into `dist/extension.js`
+
+4. For development, watch mode:
+   ```bash
+   npm run watch
+   ```
+   This will automatically rebuild on file changes.
+
+5. Run tests:
    ```bash
    npm test
    ```
@@ -122,9 +133,11 @@ The extension monitors your local `~/.claude/projects/**/*.jsonl` files where Cl
 
 ### Supported Models
 
-- Claude Sonnet 4 / Claude 3.5 Sonnet
-- Claude 3.5 Haiku
-- Claude 3 Haiku
+- Claude 4 Opus
+- Claude 4 Sonnet (4.6, 4.5, 4)
+- Claude 3 Sonnet (3.7, 3.5)
+- Claude 4 Haiku (4.5, 4)
+- Claude 3 Haiku (3.5, 3)
 - Automatic fallback for unknown models
 
 ### Cost Calculation
